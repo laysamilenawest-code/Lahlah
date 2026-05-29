@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamster Azul Mandando Beijos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffe6f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+        }
+
+        /* Construção do Hamster em CSS */
+        .hamster {
+            width: 150px;
+            height: 150px;
+            background-color: #4a90e2; /* Azul */
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .hamster:hover {
+            transform: scale(1.05);
+        }
+
+        /* Orelhas */
+        .orelha {
+            width: 40px;
+            height: 40px;
+            background-color: #357abd;
+            border-radius: 50%;
+            position: absolute;
+            top: -10px;
+        }
+        .orelha.esquerda { left: 15px; }
+        .orelha.direita { right: 15px; }
+
+        .orelha::after {
+            content: '';
+            width: 24px;
+            height: 24px;
+            background-color: #ffb6c1;
+            border-radius: 50%;
+            position: absolute;
+            top: 8px;
+            left: 8px;
+        }
+
+        /* Olhos */
+        .olho {
+            width: 18px;
+            height: 18px;
+            background-color: #333;
+            border-radius: 50%;
+            position: absolute;
+            top: 50px;
+            animation: piscar 4s infinite;
+        }
+        .olho.esquerda { left: 35px; }
+        .olho.direita { right: 35px; }
+
+        .olho::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background-color: #fff;
+            border-radius: 50%;
+            position: absolute;
+            top: 3px;
+            left: 3px;
+        }
+
+        /* Bochechas */
+        .bochecha {
+            width: 25px;
+            height: 15px;
+            background-color: #ff9999;
+            border-radius: 50%;
+            position: absolute;
+            top: 70px;
+            opacity: 0.7;
+        }
+        .bochecha.esquerda { left: 20px; }
+        .bochecha.direita { right: 20px; }
+
+        /* Nariz e Boca */
+        .nariz {
+            width: 12px;
+            height: 8px;
+            background-color: #ff6666;
+            border-radius: 50%;
+            position: absolute;
+            top: 68px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .boca {
+            width: 20px;
+            height: 10px;
+            border: 3px solid #333;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            position: absolute;
+            top: 78px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: biquinho 1.5s infinite alternate;
+        }
+
+        /* Animação do Coração (Beijo) */
+        .coracao {
+            position: absolute;
+            color: #ff3366;
+            font-size: 24px;
+            pointer-events: none;
+            animation: voarBeijo 1.5s ease-out forwards;
+            user-select: none;
+        }
+
+        h1 {
+            margin-top: 20px;
+            color: #333;
+            font-size: 1.2rem;
+        }
+
+        /* Keyframes das Animações */
+        @keyframes piscar {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        @keyframes biquinho {
+            0% { width: 20px; height: 10px; border-radius: 0 0 10px 10px; }
+            100% { width: 10px; height: 10px; border-radius: 50%; background-color: #333; }
+        }
+
+        @keyframes voarBeijo {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.5) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.5) translateY(-120px) translateX(var(--direction));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="hamster" id="hamster">
+            <div class="orelha esquerda"></div>
+            <div class="orelha direita"></div>
+            <div class="olho esquerda"></div>
+            <div class="olho direita"></div>
+            <div class="bochecha esquerda"></div>
+            <div class="bochecha direita"></div>
+            <div class="nariz"></div>
+            <div class="boca"></div>
+        </div>
+        <h1>Clique no hamster para ganhar beijinhos!</h1>
+    </div>
+
+    <script>
+        const hamster = document.getElementById('hamster');
+
+        function soltarBeijo() {
+            // Cria o elemento do coração
+            const coracao = document.createElement('div');
+            coracao.classList.add('coracao');
+            coracao.innerHTML = '❤️';
+
+            // Define uma direção aleatória para o beijo ir (esquerda ou direita)
+            const direcaoAleatoria = (Math.random() * 60 - 30) + 'px';
+            coracao.style.setProperty('--direction', direcaoAleatoria);
+
+            // Posiciona o coração perto da boca do hamster
+            coracao.style.left = '50%';
+            coracao.style.top = '80px';
+
+            // Adiciona o coração dentro do container do hamster
+            hamster.appendChild(coracao);
+
+            // Remove o coração da tela após o término da animação
+            setTimeout(() => {
+                coracao.remove();
+            }, 1500);
+        }
+
+        // Dispara o beijo ao clicar
+        hamster.addEventListener('click', soltarBeijo);
+
+        // Dispara beijos automáticos a cada 2 segundos para dar vida ao personagem
+        setInterval(soltarBeijo, 2000);
+    </script>
+
+</body>
+</html>
